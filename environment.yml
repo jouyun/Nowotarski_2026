@@ -1,0 +1,23 @@
+# Environment for A-Train.ipynb and B-Infer.ipynb, for conda / mamba users.
+#   mamba env create -f environment.yml
+#   mamba activate nuclei-unet
+#   jupyter lab
+name: nuclei-unet
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # PyTorch built for CUDA 12.8 (NVIDIA driver 570 or newer). The same wheel runs on a CPU if there is
+      # no GPU. For another CUDA version change cu128 in the address below, for example cu126.
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch>=2.11,<3
+      - numpy>=2.4,<3
+      - scipy>=1.17,<2
+      - opencv-python-headless>=4.13,<5
+      - tifffile>=2026.3.3
+      - roifile>=2026.2.10
+      - matplotlib>=3.10,<4
+      - jupyterlab>=4.6,<5
+      - ipykernel>=6.31,<7

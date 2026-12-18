@@ -1,0 +1,29 @@
+# Environment for A-Train.ipynb and B-Infer.ipynb.
+#   pixi install          create the environment (first time only)
+#   pixi run lab          open JupyterLab in this folder
+[workspace]
+name = "nowotarski-2026-nuclei-unet"
+description = "2D U-Net for nuclei in planarian SBF-SEM volumes: training and inference"
+authors = ["Sean McKinney"]
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64"]
+version = "1.0.0"
+
+[tasks]
+lab = "jupyter lab"
+
+[dependencies]
+python = "3.11.*"
+
+[pypi-dependencies]
+numpy = ">=2.4, <3"
+scipy = ">=1.17, <2"
+opencv-python-headless = ">=4.13, <5"
+tifffile = ">=2026.3.3"
+roifile = ">=2026.2.10"
+matplotlib = ">=3.10, <4"
+jupyterlab = ">=4.6, <5"
+ipykernel = ">=6.31, <7"
+# PyTorch built for CUDA 12.8 (NVIDIA driver 570 or newer). The same wheel runs on a CPU if there is no GPU.
+# For another CUDA version change cu128 in the index address, for example cu126.
+torch = { version = ">=2.11, <3", index = "https://download.pytorch.org/whl/cu128" }
